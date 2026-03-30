@@ -1812,8 +1812,8 @@ textarea.form-input::-webkit-resizer { display: none; }
   }
 
   .main-content {
-    min-width: 75%;
-    width: 75%;
+    min-width: calc(100% - 360px);
+    width: calc(100% - 360px);
     margin: 0;
   }
 
@@ -1824,6 +1824,8 @@ textarea.form-input::-webkit-resizer { display: none; }
    */
 
   .sidebar {
+    width: 360px;
+    min-width: 320px;
     position: sticky;
     top: 60px;
     max-height: max-content;
@@ -1854,14 +1856,25 @@ textarea.form-input::-webkit-resizer { display: none; }
   .contacts-list { grid-template-columns: 1fr; }
 
   .contact-info :is(.contact-link) {
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
+    white-space: normal;
+    overflow: visible;
+    text-overflow: clip;
+    word-break: break-all;
   }
 
   .contact-info :is(.contact-link, time, address) {
     --fs-7: 14px;
     font-weight: var(--fw-300);
+  }
+
+  .contact-link {
+    cursor: copy;
+    transition: color var(--transition-1), font-weight var(--transition-1);
+  }
+
+  .contact-link.copied {
+    color: var(--vegas-gold);
+    font-weight: var(--fw-500);
   }
 
   .separator:last-of-type {

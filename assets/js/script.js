@@ -136,6 +136,60 @@ for (let i = 0; i < formInputs.length; i++) {
 
 
 
+// copy email and phone values to clipboard when clicked
+const contactLinks = document.querySelectorAll(".contact-link");
+
+const copyText = async function (text) {
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    return navigator.clipboard.writeText(text);
+  }
+
+  // Legacy fallback for non-secure or old browsers
+  const textArea = document.createElement("textarea");
+  textArea.value = text;
+  textArea.style.position = "fixed";
+  textArea.style.left = "-9999px";
+  document.body.appendChild(textArea);
+  textArea.focus();
+  textArea.select();
+
+  try {
+    const successful = document.execCommand("copy");
+    if (!successful) throw new Error("execCommand failed");
+    return Promise.resolve();
+  } catch (err) {
+    return Promise.reject(err);
+  } finally {
+    document.body.removeChild(textArea);
+  }
+};
+
+contactLinks.forEach(link => {
+  link.addEventListener("click", function (event) {
+    event.preventDefault();
+    event.stopPropagation();
+
+    const value = this.textContent.trim();
+
+    copyText(value)
+      .then(() => {
+        const prevTitle = this.title;
+        this.title = `${value} copied!`;
+        this.classList.add("copied");
+
+        setTimeout(() => {
+          this.title = prevTitle;
+          this.classList.remove("copied");
+        }, 1300);
+      })
+      .catch(() => {
+        alert(`Copied to clipboard: ${value}`);
+      });
+  });
+});
+
+
+
 // page navigation variables
 const navigationLinks = document.querySelectorAll("[data-nav-link]");
 const pages = document.querySelectorAll("[data-page]");
